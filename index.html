@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        #p1-field {
+            display: grid;
+            grid-template-columns: repeat(10, 100px);
+            grid-template-rows: repeat(10, 100px);
+        }
+
+        .cell {
+            border: solid black 1px;
+        }
+
+    </style>
+    <title>Odin BattleShip</title>
+</head>
+<body>
+    <div id="p1-field">
+        
+    </div>
+
+    <script>
+        const p1Field = document.getElementById("p1-field");
+
+        const createCellElement = (i, j) => {
+            const e = document.createElement("div");
+            e.dataset.i = i; e.dataset.j = j; e.className = "cell";
+            return e;
+        }
+        for (let i=0; i<10; i++) {
+            for (let j=0; j<10; j++) p1Field.appendChild(createCellElement(i, j));
+        }
+    </script>
+
+    <script>
+        const fieldHandler = event => {
+            const cell = event.target.closest(".cell");
+            const [i, j] = [cell.dataset.i, cell.dataset.j];
+            console.log({i, j})
+        }
+        p1Field.addEventListener("click", fieldHandler);
+    </script>
+</body>
+</html>

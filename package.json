@@ -1,0 +1,28 @@
+{
+  "name": "battleship",
+  "version": "1.0.0",
+  "description": "battleship project for odin project",
+  "keywords": [
+    "battleship",
+    "game"
+  ],
+  "homepage": "https://github.com/zaidkhajah/battleship#readme",
+  "bugs": {
+    "url": "https://github.com/zaidkhajah/battleship/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zaidkhajah/battleship.git"
+  },
+  "license": "ISC",
+  "author": "Zaid Khajah",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.29.5",
+    "jest": "^30.4.2"
+  }
+}

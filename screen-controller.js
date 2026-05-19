@@ -1,5 +1,5 @@
  
-import { SUNK_SHIP, HIT_SHIP_NOT_SUNK, MISSED, HIT_BEFORE } from "./constants.js";
+import { SUNK_SHIP, HIT_SHIP_NOT_SUNK, MISSED, HIT_BEFORE, WIN } from "./constants.js";
 import { getIndexFrom, getIJFrom } from "./support-functions.js";
 import { GameManager } from "./game-manager.js";
 
@@ -38,9 +38,14 @@ class ScreenController {
         this.fields[this.gm.op].classList.remove("not-active");
     }
 
+    deactivateFields () {
+        this.fields.forEach(f => f.classList.add("not-active")); 
+    }
+
     fieldClickHandler (event, parent) {
         const cell = event.target.closest(".cell");
         const res = this.gm.hit(...getIJFrom(Array.from(parent.children).findIndex(child => child === cell)));
+        if (res === WIN) {alert(`player ${this.gm.cp + 1} won!!`); this.deactivateFields(); return;}
         console.log(res);
         switch (res) {
             case SUNK_SHIP:

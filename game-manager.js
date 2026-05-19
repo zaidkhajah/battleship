@@ -1,6 +1,6 @@
 
 import { FieldManager } from "./field-manager.js"; 
-import { UP, RIGHT, SHIPS, HIT_BEFORE, HIT_SHIP_NOT_SUNK, SUNK_SHIP, MISSED, HIT_CELL } from "./constants.js";
+import { UP, RIGHT, SHIPS, HIT_BEFORE, HIT_SHIP_NOT_SUNK, SUNK_SHIP, MISSED, HIT_CELL, WIN } from "./constants.js";
 import { getRandomInt } from "./support-functions.js";
 
 class GameManager {
@@ -10,6 +10,10 @@ class GameManager {
         console.log(this.playerFields[0].toString());
         console.log(this.playerFields[1].toString());
         this.cp = 0; this.op = 1;
+    }
+
+    checkWin () {
+        return this.playerFields[this.op].ships.every(ship => ship.isSunk)
     }
 
     switchPlayer () {
@@ -38,11 +42,9 @@ class GameManager {
         if (fm.isHit(i, j)) return HIT_BEFORE;
         const ship = fm.hit(i, j);
         if (!ship) {this.switchPlayer(); return MISSED;}
+        if (this.checkWin()) {return WIN;}
         return ship.isSunk ? SUNK_SHIP : HIT_SHIP_NOT_SUNK;
     }
 }
-
-// const gm = new GameManager();
-// gm.populatePlayerField(0);
 
 export { GameManager }

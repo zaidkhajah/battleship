@@ -7,6 +7,12 @@
         #fields {
             display: flex;
         }
+
+        .not-active {
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
         #p1-field, #p2-field {
             margin: 10px;
             display: grid;
@@ -19,7 +25,15 @@
         }
 
         .cell.hit {
+            background-color: aqua;
+        }
+
+        .cell.ship.hit {
             background-color: crimson;
+        }
+
+        .cell.ship {
+            background-color: chartreuse;
         }
 
     </style>
@@ -27,9 +41,9 @@
 </head>
 <body>
     <div id="fields">
-        <div id="p1-field"></div>
+        <div id="p1-field" class="not-active"></div>
     
-        <div id="p2-field"></div>
+        <div id="p2-field" class="not-active"></div>
     </div>
     <script type="module" src="main.js"></script>
 </body>

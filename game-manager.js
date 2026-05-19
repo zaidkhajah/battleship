@@ -6,12 +6,18 @@ import { getRandomInt } from "./support-functions.js";
 class GameManager {
     constructor () {
         this.playerFields = [new FieldManager(), new FieldManager()];
+        this.populatePlayerField(0); this.populatePlayerField(1);
+        console.log(this.playerFields[0].toString());
+        console.log(this.playerFields[1].toString());
         this.cp = 0; this.op = 1;
     }
 
     switchPlayer () {
-        this.cp = this.currentPlayer === 0 ? 1 : 0;
-        this.op = this.currentPlayer === 0 ? 1 : 0;
+        [this.cp, this.op] = this.cp === 0 ? [1, 0] : [0, 1];
+    }
+
+    getShipCells (playerNum) {
+        return this.playerFields[playerNum].getShipsCells();
     }
 
     populatePlayerField (playerNum) {
@@ -30,11 +36,13 @@ class GameManager {
         const fm = this.playerFields[this.op];
         if (!fm.isOnField(i, j)) throw new Error(`the position you entered ${i}, ${j} is out of bounds.`)
         if (fm.isHit(i, j)) return HIT_BEFORE;
-        fm.hit(i, j);
-        const ship = fm.getShipOn(i, j);
-        return ship === null ? MISSED : ship.isSunk ? SUNK_SHIP : HIT_SHIP_NOT_SUNK;
+        const ship = fm.hit(i, j);
+        if (!ship) {this.switchPlayer(); return MISSED;}
+        return ship.isSunk ? SUNK_SHIP : HIT_SHIP_NOT_SUNK;
     }
 }
 
-const gm = new GameManager();
-gm.populatePlayerField(0);
+// const gm = new GameManager();
+// gm.populatePlayerField(0);
+
+export { GameManager }

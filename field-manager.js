@@ -12,7 +12,7 @@ class FieldManager {
     }
 
     isOnField (i, j) {
-        return i > 0 && i < FIELD_HEIGHT && j > 0 && j < FIELD_WIDTH;
+        return i >= 0 && i < FIELD_HEIGHT && j >= 0 && j < FIELD_WIDTH;
     }
 
     addShip (pos0, length, dir) {
@@ -23,7 +23,10 @@ class FieldManager {
     }
 
     hit (i, j) {
+        const ship = this.getShipOn(i, j);
+        if (ship) ship.hit();
         this.field[i][j] = HIT_CELL;
+        return ship;
     }
 
     isHit (i, j) {
@@ -32,7 +35,7 @@ class FieldManager {
 
     getShipOn (i, j) {
         if ( !this.isShipOnCoordinate(i, j) ) return null;
-        return this.ships.reduce((res, ship) => res = ship.isOnCoordinate(i, j) ? ship : null, null);
+        return this.ships.reduce((res, ship) => res = res || (ship.isOnCoordinate(i, j) ? ship : null), null);
     }
 
     isShipOnCoordinate (i, j) {

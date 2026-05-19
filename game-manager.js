@@ -6,9 +6,8 @@ import { getRandomInt } from "./support-functions.js";
 class GameManager {
     constructor () {
         this.playerFields = [new FieldManager(), new FieldManager()];
+        this.scores = [0, 0];
         this.populatePlayerField(0); this.populatePlayerField(1);
-        console.log(this.playerFields[0].toString());
-        console.log(this.playerFields[1].toString());
         this.cp = 0; this.op = 1;
     }
 
@@ -42,6 +41,7 @@ class GameManager {
         if (fm.isHit(i, j)) return HIT_BEFORE;
         const ship = fm.hit(i, j);
         if (!ship) {this.switchPlayer(); return MISSED;}
+        if (ship.isSunk) this.scores[this.cp] += 1;
         if (this.checkWin()) {return WIN;}
         return ship.isSunk ? SUNK_SHIP : HIT_SHIP_NOT_SUNK;
     }

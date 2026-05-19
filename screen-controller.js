@@ -7,6 +7,7 @@ class ScreenController {
     constructor () {
         this.gm = new GameManager();
         this.fields = [document.getElementById("p1-field"), document.getElementById("p2-field")];
+        this.scoreElements = [document.getElementById("p1-score"), document.getElementById("p2-score")];
         this.generateCells();
         this.activateOPFieldElement();
         this.showShips(0); this.showShips(1);
@@ -45,30 +46,34 @@ class ScreenController {
     fieldClickHandler (event, parent) {
         const cell = event.target.closest(".cell");
         const res = this.gm.hit(...getIJFrom(Array.from(parent.children).findIndex(child => child === cell)));
-        if (res === WIN) {alert(`player ${this.gm.cp + 1} won!!`); this.deactivateFields(); return;}
-        console.log(res);
+        cell.classList.add("hit");
+        this.scoreElements.forEach((se, player) => se.innerText = this.gm.scores[player]);
         switch (res) {
             case SUNK_SHIP:
-                console.log("The ship is sunk.");
+                alert("The ship is sunk.");
                 break;
 
             case HIT_SHIP_NOT_SUNK:
-                console.log("The ship is hit, you can hit it more.");
+                alert("The ship is hit, you can hit it more.");
                 break;
             
             case MISSED:
-                console.log("You have missed the ship.");
+                alert("You have missed the ship.");
                 break;
 
             case HIT_BEFORE:
-                console.log("You cannot hit the same square twice.");
+                alert("You cannot hit the same square twice.");
                 break;
         
-            default:
+            case WIN:
+                this.deactivateFields();
+                alert(`player ${this.gm.cp + 1} won!!`);
+                return;
+            
+            default: 
                 break;
         }
         this.activateOPFieldElement();
-        cell.classList.add("hit");
     }
 
     addEventListeners () {

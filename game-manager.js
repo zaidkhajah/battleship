@@ -1,6 +1,6 @@
 
 import { FieldManager } from "./field-manager.js"; 
-import { UP, RIGHT, SHIPS } from "./constants.js";
+import { UP, RIGHT, SHIPS, HIT_BEFORE, HIT_SHIP_NOT_SUNK, SUNK_SHIP, MISSED, HIT_CELL } from "./constants.js";
 import { getRandomInt } from "./support-functions.js";
 
 class GameManager {
@@ -26,21 +26,15 @@ class GameManager {
         });
     }
 
-    hitShip (i, j) {
+    hit (i, j) {
         const fm = this.playerFields[this.op];
-        const ship = fm.hit(i, j);
-        if (ship === -1) {console.log("you have already hit this position, please chose another position."); return;}
-        if (ship) {
-            if (ship.isSunk) {console.log("you have sunk a ship. you can hit again."); return;}
-            console.log("you have hit a ship, the ship is not sunkl yet. you can hit again.") return;
-        }
-        console.log("there is no ship on this position. you have missed.");
-        return;
+        if (!fm.isOnField(i, j)) throw new Error(`the position you entered ${i}, ${j} is out of bounds.`)
+        if (fm.isHit(i, j)) return HIT_BEFORE;
+        fm.hit(i, j);
+        const ship = fm.getShipOn(i, j);
+        return ship === null ? MISSED : ship.isSunk ? SUNK_SHIP : HIT_SHIP_NOT_SUNK;
     }
-
-    
 }
-
 
 const gm = new GameManager();
 gm.populatePlayerField(0);

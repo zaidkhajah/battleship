@@ -1,4 +1,4 @@
-import {FIELD_HEIGHT, FIELD_WIDTH, EMPTY_CELL, FILLED_CELL, HIT_CELL} from "./constants.js"
+import {FIELD_HEIGHT, FIELD_WIDTH, EMPTY_CELL, FILLED_CELL, HIT_CELL, HIT_BEFORE, HIT_SHIP_NOT_SUNK, SUNK_SHIP, MISSED} from "./constants.js"
 import { Ship } from "./ship.js"
 
 class FieldManager {
@@ -11,6 +11,10 @@ class FieldManager {
         return ship.squares.reduce((inter, sq) => inter = inter || this.isShipOnCoordinate(...sq), false);
     }
 
+    isOnField (i, j) {
+        return i > 0 && i < FIELD_HEIGHT && j > 0 && j < FIELD_WIDTH;
+    }
+
     addShip (pos0, length, dir) {
         const ship = new Ship(pos0, length, dir);
         if (this.isIntersecting(ship)) throw new Error ("this ship intersects another ship");
@@ -19,12 +23,7 @@ class FieldManager {
     }
 
     hit (i, j) {
-        if (!(i > 0 && i < FIELD_HEIGHT && j > 0 && j < FIELD_WIDTH)) throw new Error("you entered an illegal position.");
-        if (this.isHit(i, j)) return -1;
         this.field[i][j] = HIT_CELL;
-        const ship = this.getShipOn(i, j);
-        if (ship) {ship.hit(); return ship;}
-        return null;
     }
 
     isHit (i, j) {

@@ -11,10 +11,17 @@ class FieldManager {
         return ship.squares.reduce((inter, sq) => inter = inter || this.isShipOnCoordinate(...sq), false);
     }
 
-    isAdjacent (ship) {
+    isAdjacent (ship, permitDiag = true) {
         return ship.squares.reduce((isAdj, [i, j]) => isAdj = isAdj || 
         this.isShipOnCoordinate(i + 1, j) || this.isShipOnCoordinate(i - 1, j) || 
-        this.isShipOnCoordinate(i, j + 1) || this.isShipOnCoordinate(i, j - 1)
+        this.isShipOnCoordinate(i, j + 1) || this.isShipOnCoordinate(i, j - 1) || (
+            !permitDiag && ( 
+            this.isShipOnCoordinate(i + 1, j + 1) ||
+            this.isShipOnCoordinate(i + 1, j - 1) || 
+            this.isShipOnCoordinate(i - 1, j + 1) ||
+            this.isShipOnCoordinate(i - 1, j - 1)
+        )
+        )
     , false);
     }
 
@@ -22,10 +29,10 @@ class FieldManager {
         return i >= 0 && i < FIELD_HEIGHT && j >= 0 && j < FIELD_WIDTH;
     }
 
-    addShip (pos0, length, dir, permitAdjacentShips = false) {
+    addShip (pos0, length, dir, permitAdjacentShips = false, permitDiag = false) {
         const ship = new Ship(pos0, length, dir);
         if (this.isIntersecting(ship)) throw new Error ("this ship intersects another ship");
-        if (!permitAdjacentShips && this.isAdjacent(ship)) throw new Error("adjacent ships are not permitted.")
+        if (!permitAdjacentShips && this.isAdjacent(ship, permitDiag)) throw new Error("adjacent ships are not permitted.")
         this.ships.push(ship);
         ship.squares.forEach(([si, sj]) => this.field[si][sj] = FILLED_CELL);
     }
@@ -47,6 +54,7 @@ class FieldManager {
     }
 
     isShipOnCoordinate (i, j) {
+        if (!this.isOnField(i, j)) return false;
         return this.field[i][j] === FILLED_CELL
     }
 

@@ -1,0 +1,38 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>detect variable change sandbox </title>
+</head>
+<body>
+
+    <h2>This will change once arr changes.</h2>
+
+    <script>
+        const arr = [1,2,3,4];
+
+        const changeArr = function () {
+            setTimeout (() => arr.push(5), 10000);
+        }
+
+        changeArr();
+
+        async function detect () {
+            return new Promise(resolve => setInterval(() => {
+                if (arr.length === 5) resolve("the length is five");
+            }), 1000)
+        }
+
+        detect().then(res => {
+            const h = document.querySelector("h2");
+            h.innerText = res;
+        });
+
+    </script>
+    
+</body>
+</html>

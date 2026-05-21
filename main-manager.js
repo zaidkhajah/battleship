@@ -20,7 +20,7 @@ class MainManager {
 
     startRound () {
         this.gm = new GameManager();
-        return this.gm;
+        this.gm.checkForWinner().then(winnerNum => this.players[winnerNum].score++);
     }
 
 }

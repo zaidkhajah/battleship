@@ -8,7 +8,13 @@ class GameManager {
         this.playerFields = [new FieldManager(), new FieldManager()];
         this.scores = [0, 0];
         this.populatePlayerField(0); this.populatePlayerField(1);
-        this.cp = 0; this.op = 1;
+        this.cp = 0; this.op = 1; this.winner = null;
+    }
+
+    checkForWinner () {
+        return new Promise(resolve => setInterval(() => {
+            if (this.winner !== null) resolve(this.winner);
+        }), 1000);
     }
 
     checkWin () {
@@ -49,8 +55,6 @@ class GameManager {
         const ship = fm.hit(i, j);
         if (!ship) {this.switchPlayer(); return MISSED;}
         if (ship.isSunk) this.scores[this.cp] += 1;
-        if (this.checkWin()) {return WIN;}
-        return ship.isSunk ? SUNK_SHIP : HIT_SHIP_NOT_SUNK;
     }
 }
 

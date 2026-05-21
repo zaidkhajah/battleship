@@ -52,10 +52,6 @@ class GameManager {
         if (this.checkWin()) {return WIN;}
         return ship.isSunk ? SUNK_SHIP : HIT_SHIP_NOT_SUNK;
     }
-
-    playTurn () {
-        
-    }
 }
 
 export { GameManager }

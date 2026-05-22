@@ -8,13 +8,11 @@ class GameManager {
         this.playerFields = [new FieldManager(), new FieldManager()];
         this.scores = [0, 0];
         this.populatePlayerField(0); this.populatePlayerField(1);
-        this.cp = 0; this.op = 1; this.winner = null;
+        this.cp = 0; this.op = 1; this.winnerResolver;
     }
 
-    checkForWinner () {
-        return new Promise(resolve => setInterval(() => {
-            if (this.winner !== null) resolve(this.winner);
-        }), 1000);
+    getWinner () {
+        return new Promise(resolve => this.winnerResolver = resolve);
     }
 
     checkWin () {
@@ -54,7 +52,10 @@ class GameManager {
         if (fm.isHit(i, j)) return HIT_BEFORE;
         const ship = fm.hit(i, j);
         if (!ship) {this.switchPlayer(); return MISSED;}
-        if (ship.isSunk) this.scores[this.cp] += 1;
+        if (ship.isSunk) {
+            this.scores[this.cp] += 1;
+            if (this.checkWin() && this.winnerResolver !== undefined) this.winnerResolver(this.cp);
+        }
     }
 }
 

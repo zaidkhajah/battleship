@@ -21,13 +21,6 @@ class GameManager {
 
     switchPlayer () {
         [this.cp, this.op] = this.cp === 0 ? [1, 0] : [0, 1];
-        if (this.cp === 1) this.runAiTurn();
-    }
-
-    runAiTurn () {
-        let guess = [getRandomInt(0, 10), getRandomInt(0, 10)];
-        while (this.playerFields[this.op].isHit(...guess)) guess = [getRandomInt(0, 10), getRandomInt(0, 10)];
-        this.hit(...guess);
     }
 
     getShipCells (playerNum) {

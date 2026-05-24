@@ -1,4 +1,4 @@
-import { GameManager } from "./game-manager";
+import { GameManager } from "./game-manager.js";
 
 const HUMAN_PLAYER = 0;
 const AI_PLAYER = 1;
@@ -11,7 +11,7 @@ class Player {
 
 class MainManager {
     constructor () {
-        this.players = [null, null];
+        this.players = [null, null]; this.gm = null;
     }
 
     createPlayer (pNum, name, type) {
@@ -20,7 +20,14 @@ class MainManager {
 
     startRound () {
         this.gm = new GameManager();
-        this.gm.checkForWinner().then(winnerNum => this.players[winnerNum].score++);
+        return this.gm;
     }
 
+    async getRoundWinner () {
+        await this.gm.getWinner().then(wp => this.players[wp].score++);
+        return this.players.map(p => p.score);
+    }
 }
+
+
+export { MainManager };
